@@ -1,13 +1,14 @@
 package com.siyagh.dossizo.ui.screens
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -58,6 +59,7 @@ import com.siyagh.dossizo.ui.components.CropEditor
 import com.siyagh.dossizo.ui.components.DossizoScaffold
 import com.siyagh.dossizo.ui.components.FilePreview
 import com.siyagh.dossizo.ui.components.Hint
+import com.siyagh.dossizo.ui.components.PreviewMaxHeight
 import com.siyagh.dossizo.ui.components.PrimaryButton
 import com.siyagh.dossizo.ui.components.SecondaryButton
 import com.siyagh.dossizo.ui.components.SectionTitle
@@ -65,6 +67,7 @@ import com.siyagh.dossizo.ui.components.TwoPane
 import com.siyagh.dossizo.ui.components.WeightGauge
 import com.siyagh.dossizo.ui.components.formatSize
 import com.siyagh.dossizo.ui.components.joinDetails
+import com.siyagh.dossizo.ui.components.previewRatio
 import com.siyagh.dossizo.ui.components.rememberPreview
 
 private val signaturePresets = listOf(140 to 60, 300 to 80, 600 to 200)
@@ -115,7 +118,7 @@ fun ToolScreen(state: WorkState, busy: Boolean, actions: ToolActions) {
 private fun SingleSource(state: WorkState, pdf: Boolean) {
     val source = state.source ?: return
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        FilePreview(rememberPreview(source.path, pdf), stringResource(R.string.preview_source))
+        FilePreview(rememberPreview(source.path, pdf), stringResource(R.string.preview_source), previewRatio(source.width, source.height))
         SourceDetails(source, pdf)
     }
 }
@@ -355,7 +358,14 @@ private fun SignaturePreview(state: WorkState, actions: ToolActions) {
         SectionTitle(stringResource(R.string.crop_title))
         val bitmap = rememberPreview(source.path, pdf = false)
         if (bitmap == null) {
-            Box(Modifier.heightIn(min = 120.dp))
+            // Même cadre que l'éditeur de recadrage, pour que la suite ne bouge pas au chargement.
+            Box(Modifier.fillMaxWidth().heightIn(max = PreviewMaxHeight), contentAlignment = Alignment.Center) {
+                Box(
+                    Modifier
+                        .padding(horizontal = 16.dp)
+                        .aspectRatio(previewRatio(source.width, source.height), matchHeightConstraintsFirst = true),
+                )
+            }
         } else {
             CropEditor(bitmap, state.signature.crop, { crop -> actions.changeSignature { withCrop(crop, it) } })
         }

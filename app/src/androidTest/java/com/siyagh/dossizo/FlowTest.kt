@@ -5,9 +5,11 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -26,6 +28,7 @@ import com.siyagh.dossizo.data.FileStore
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -101,6 +104,20 @@ class FlowTest {
         field.performTextReplacement("40")
         click(R.string.action_reduce)
         waitFor(text(R.string.stamp_ready).uppercase())
+    }
+
+    /** Un aperçu qui finit de charger ne doit pas déplacer les boutons sous le doigt. */
+    @Test
+    fun reglagesImmobilesPendantLeChargement() {
+        share("photo.jpg", "image/jpeg")
+        click(R.string.tool_photo)
+        waitFor(text(R.string.limit_custom))
+        val chip = compose.onNodeWithText(text(R.string.limit_custom))
+        val before = chip.getUnclippedBoundsInRoot().top
+        compose.waitUntil("aperçu absent", TIMEOUT) {
+            compose.onAllNodesWithContentDescription(text(R.string.preview_source)).fetchSemanticsNodes().isNotEmpty()
+        }
+        assertEquals(before.value, chip.getUnclippedBoundsInRoot().top.value, 1f)
     }
 
     @Test

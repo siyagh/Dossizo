@@ -78,10 +78,17 @@ fun rememberPreview(path: String?, pdf: Boolean, maxSide: Int = PREVIEW_SIDE): B
     return bitmap
 }
 
+/** Proportions connues avant le chargement ; un PDF est supposé au format A4. */
+fun previewRatio(width: Int, height: Int): Float =
+    if (width > 0 && height > 0) width.toFloat() / height else 210f / 297f
+
+/** [ratio] réserve la place de l'image : les boutons ne bougent pas quand elle finit de charger. */
 @Composable
-fun FilePreview(bitmap: Bitmap?, description: String, modifier: Modifier = Modifier) {
+fun FilePreview(bitmap: Bitmap?, description: String, ratio: Float, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().heightIn(min = 120.dp, max = PreviewMaxHeight), contentAlignment = Alignment.Center) {
-        if (bitmap != null) {
+        if (bitmap == null) {
+            Box(Modifier.aspectRatio(ratio, matchHeightConstraintsFirst = true))
+        } else {
             Image(
                 bitmap.asImageBitmap(),
                 description,
@@ -94,9 +101,9 @@ fun FilePreview(bitmap: Bitmap?, description: String, modifier: Modifier = Modif
     }
 }
 
-/** L'image « avant » est visible à gauche du curseur, l'image « après » à droite. */
+/** L'image « avant » est visible à gauche du curseur, l'image « après » à droite. [ratio] sert pendant le chargement. */
 @Composable
-fun BeforeAfterSlider(before: Bitmap, after: Bitmap, modifier: Modifier = Modifier) {
+fun BeforeAfterSlider(before: Bitmap?, after: Bitmap?, ratio: Float, modifier: Modifier = Modifier) {
     var position by rememberSaveable { mutableFloatStateOf(0.5f) }
     var width by remember { mutableFloatStateOf(1f) }
     val description = stringResource(R.string.compare_slider)
@@ -106,7 +113,7 @@ fun BeforeAfterSlider(before: Bitmap, after: Bitmap, modifier: Modifier = Modifi
         Box(
             Modifier
                 .heightIn(max = PreviewMaxHeight)
-                .aspectRatio(after.width.toFloat() / after.height, matchHeightConstraintsFirst = true)
+                .aspectRatio(after?.let { it.width.toFloat() / it.height } ?: ratio, matchHeightConstraintsFirst = true)
                 .border(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 .onSizeChanged { width = it.width.toFloat().coerceAtLeast(1f) }
                 .semantics {
@@ -127,7 +134,8 @@ fun BeforeAfterSlider(before: Bitmap, after: Bitmap, modifier: Modifier = Modifi
                 },
             contentAlignment = Alignment.CenterStart,
         ) {
-            Image(after.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+            if (after != null) Image(after.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+            if (after == null || before == null) return@Box
             Image(
                 before.asImageBitmap(),
                 null,

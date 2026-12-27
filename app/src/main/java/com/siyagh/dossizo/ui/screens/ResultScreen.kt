@@ -43,6 +43,7 @@ import com.siyagh.dossizo.ui.components.TwoPane
 import com.siyagh.dossizo.ui.components.WeightGauge
 import com.siyagh.dossizo.ui.components.formatSize
 import com.siyagh.dossizo.ui.components.joinDetails
+import com.siyagh.dossizo.ui.components.previewRatio
 import com.siyagh.dossizo.ui.components.rememberPreview
 import com.siyagh.dossizo.ui.theme.tabular
 
@@ -142,10 +143,11 @@ private fun ResultPreview(result: WorkResult) {
     val after = rememberPreview(result.path, result.isPdf)
     val before = rememberPreview(result.beforePath, result.isPdf)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (before != null && after != null) {
-            BeforeAfterSlider(before, after)
+        val ratio = previewRatio(result.width, result.height)
+        if (result.beforePath != null) {
+            BeforeAfterSlider(before, after, ratio)
         } else {
-            FilePreview(after, stringResource(R.string.result_preview))
+            FilePreview(after, stringResource(R.string.result_preview), ratio)
         }
         if (result.isPdf) Hint(stringResource(R.string.first_page))
     }
