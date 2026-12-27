@@ -1,9 +1,6 @@
 package com.siyagh.dossizo.ui
 
-import android.content.Context
-import android.content.res.Configuration
 import android.net.Uri
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.createSavedStateHandle
@@ -52,7 +49,7 @@ class WorkViewModel(
     private val handle: SavedStateHandle,
     private val files: FileStore,
     private val ads: AdManager,
-    private val texts: Context,
+    private val text: (Int) -> String,
 ) : ViewModel() {
     val work: StateFlow<WorkState> = handle.getStateFlow(KEY, WorkState())
 
@@ -403,13 +400,6 @@ class WorkViewModel(
         }
     }
 
-    /** Le contexte de l'application ignore la langue choisie dans l'application avant Android 13. */
-    private fun text(id: Int): String {
-        val locale = AppCompatDelegate.getApplicationLocales()[0] ?: return texts.getString(id)
-        val configuration = Configuration(texts.resources.configuration).apply { setLocale(locale) }
-        return texts.createConfigurationContext(configuration).getString(id)
-    }
-
     companion object {
         private const val KEY = "work"
         private const val REVEAL_DELAY_MS = 300L
@@ -417,7 +407,7 @@ class WorkViewModel(
         val Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as DossizoApp
-                WorkViewModel(createSavedStateHandle(), app.files, app.ads, app)
+                WorkViewModel(createSavedStateHandle(), app.files, app.ads, app::localizedString)
             }
         }
     }

@@ -1,0 +1,24 @@
+Your form asks for a photo under 50 KB and a signature under 20 KB? Dossizo prepares both on your phone, in the exact size you enter.
+
+PHOTO IN KB
+Pick 50, 100 or 200 KB, or type any size from 10 KB. Dossizo keeps the best quality it can under that limit and measures the file it actually wrote. If your photo is already small enough, it is not degraded.
+
+SIGNATURE IN PIXELS AND KB
+Sign on white paper, take a picture and crop it. Enter the width and height in pixels, for example 140 × 60, and a maximum size in KB. The cleaning option whitens the paper. Your signature is never stretched.
+
+PHOTOS TO PDF
+Put 1 to 20 photos of certificates or mark sheets into a single PDF. Change the order and rotate pages before creating the file.
+
+COMPRESS A PDF
+Make a resume or a scanned document lighter. Text stays selectable. A PDF that only contains text shrinks very little; Dossizo tells you when nothing can be gained.
+
+CHECK BEFORE YOU UPLOAD
+A gauge compares the file with your limit. Once the limit is met, the “Ready” stamp appears. If it cannot be met, Dossizo explains why and suggests a size that works.
+
+FILES STAY ON YOUR PHONE
+Your files never leave your phone. No account is needed, your originals are never changed, and the four tools also work without a connection.
+
+FREE, WITH FEW ADS
+Every tool is free. An ad may appear after you save or share a file, never before. A one-time purchase removes ads. Ads use the Internet and data described in the privacy policy.
+
+Dossizo is an independent app and is not linked to any exam body or employer. Always check the instructions given with your form.

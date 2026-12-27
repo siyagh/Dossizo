@@ -40,6 +40,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.siyagh.dossizo.R
+import com.siyagh.dossizo.core.FileNames
 import com.siyagh.dossizo.core.MAX_CUSTOM_KB
 import com.siyagh.dossizo.core.MIN_CUSTOM_KB
 import com.siyagh.dossizo.engine.pdf.PdfLevel
@@ -122,7 +123,9 @@ private fun SingleSource(state: WorkState, pdf: Boolean) {
 @Composable
 private fun SourceDetails(source: SourceFile, pdf: Boolean) {
     Column {
-        Text(source.name ?: stringResource(R.string.current_file), style = MaterialTheme.typography.titleMedium)
+        // Le sélecteur de photos remplace souvent le nom par un numéro sans intérêt.
+        val name = source.name?.takeIf { FileNames.base(it, "").isNotEmpty() }
+        Text(name ?: stringResource(R.string.current_file), style = MaterialTheme.typography.titleMedium)
         Hint(
             joinDetails(
                 formatSize(source.bytes),
@@ -150,7 +153,7 @@ private fun PhotoSettings(state: WorkState, actions: ToolActions) {
 private fun LimitPicker(choice: LimitChoice, optional: Boolean, onChange: (LimitChoice) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         SectionTitle(stringResource(R.string.limit_title))
-        FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChoiceRow {
             if (optional) {
                 Choice(stringResource(R.string.limit_none), !choice.custom && choice.presetKb == null) {
                     onChange(LimitChoice(presetKb = null))
@@ -176,6 +179,15 @@ private fun LimitPicker(choice: LimitChoice, optional: Boolean, onChange: (Limit
             ) { onChange(choice.copy(text = it)) }
         }
     }
+}
+
+@Composable
+private fun ChoiceRow(content: @Composable () -> Unit) {
+    FlowRow(
+        Modifier.selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) { content() }
 }
 
 @Composable
@@ -250,7 +262,7 @@ private fun LevelSettings(state: WorkState, actions: ToolActions) {
 private fun FormatSettings(state: WorkState, actions: ToolActions) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         SectionTitle(stringResource(R.string.page_format))
-        FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChoiceRow {
             Choice(stringResource(R.string.page_a4), state.a4) { actions.change { copy(a4 = true) } }
             Choice(stringResource(R.string.page_image), !state.a4) { actions.change { copy(a4 = false) } }
         }
@@ -357,7 +369,7 @@ private fun ColumnScope.SignatureSettings(state: WorkState, actions: ToolActions
     val options = state.signature
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SectionTitle(stringResource(R.string.dimensions_title))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChoiceRow {
             signaturePresets.forEach { (width, height) ->
                 Choice("$width × $height", options.width == width && options.height == height) {
                     actions.changeSignature { copy(widthText = "$width", heightText = "$height", locked = false) }
@@ -384,7 +396,7 @@ private fun ColumnScope.SignatureSettings(state: WorkState, actions: ToolActions
     }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         SectionTitle(stringResource(R.string.output_format))
-        FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChoiceRow {
             Choice("JPG", !options.png) { actions.changeSignature { copy(png = false) } }
             Choice("PNG", options.png) { actions.changeSignature { copy(png = true) } }
         }

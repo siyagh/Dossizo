@@ -13,7 +13,6 @@
     <string name="settings">Paramètres</string>
     <string name="back">Retour</string>
     <string name="cancel">Annuler</string>
-    <string name="close">Fermer</string>
     <string name="ok">OK</string>
     <string name="size_kb">%1$s KB</string>
     <string name="size_mb">%1$s Mo</string>
@@ -26,7 +25,7 @@
     <string name="limit_custom">Taille libre</string>
     <string name="limit_custom_label">Taille en KB</string>
     <string name="limit_custom_error">Entrez un nombre de %1$d à %2$d.</string>
-    <string name="limit_unit_note">1 KB = 1 000 octets : le fichier est accepté par tous les formulaires.</string>
+    <string name="limit_unit_note">1 KB = 1 000 octets : la limite est respectée même si le site en compte 1 024.</string>
     <string name="action_reduce">Réduire</string>
     <string name="action_compress">Compresser</string>
     <string name="action_create_pdf">Créer le PDF</string>
@@ -75,7 +74,7 @@
     <string name="result_preview">Aperçu du résultat</string>
     <string name="first_page">Première page</string>
     <string name="gauge_of_limit">%1$s sur %2$s</string>
-    <string name="gauge_over">Dépasse la limite de %1$s</string>
+    <string name="gauge_over">%1$s au-dessus de la limite</string>
     <string name="gauge_original">Original : %1$s</string>
     <string name="stamp_ready">Prêt</string>
     <string name="saved_percent">%1$d %% plus léger</string>

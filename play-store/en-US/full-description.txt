@@ -1,0 +1,24 @@
+Is a form rejecting your file because it is too large? Dossizo brings it to the right size in a few taps, directly on your phone.
+
+REDUCE A PHOTO
+Pick 50, 100 or 200 KB, or type the size you were asked for. Dossizo keeps the best quality it can under that limit and measures the file it actually wrote. If the photo already meets the limit, it is not degraded. GPS location and camera details are removed.
+
+COMPRESS A PDF
+Make a resume or a supporting document lighter. Only images are recompressed: text stays selectable and links keep working. Choose between three levels. A PDF that only contains text shrinks very little; in that case Dossizo tells you and keeps the original.
+
+TURN PHOTOS INTO ONE PDF
+Gather 1 to 20 photos in a single document. Change the order, rotate a page, and choose A4 or the size of the image.
+
+RESIZE A SIGNATURE
+Take a picture of your signature on paper, crop it and enter the width and height in pixels. The cleaning option whitens the background. Your signature is never stretched.
+
+A CLEAR RESULT
+Compare before and after, check the size and dimensions, then save or share. A gauge shows where the file stands against the limit. Once the limit is met, the “Ready” stamp appears. If it cannot be met, Dossizo explains why and suggests a realistic size.
+
+YOUR FILES STAY WITH YOU
+Your files never leave your phone. There is no account to create, and your original files are never changed. The four tools also work without a connection.
+
+FREE, WITH FEW ADS
+Every tool is free. An ad may appear after you save or share a file, never before. A one-time purchase removes ads. Ads use the Internet and data described in the privacy policy.
+
+Dossizo is an independent app. Always check the instructions of the site you are applying to.

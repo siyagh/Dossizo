@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -18,7 +19,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -42,6 +45,9 @@ import com.siyagh.dossizo.ui.components.formatSize
 import com.siyagh.dossizo.ui.components.joinDetails
 import com.siyagh.dossizo.ui.components.rememberPreview
 import com.siyagh.dossizo.ui.theme.tabular
+
+/** Au-delà, deux boutons côte à côte couperaient leur texte. */
+private const val LARGE_TEXT = 1.3f
 
 @Composable
 fun ResultScreen(
@@ -71,9 +77,22 @@ fun ResultScreen(
         onBack = leave,
         snackbar = snackbar,
         bottomBar = {
+            val saveText = stringResource(if (result.delivered) R.string.save_again else R.string.save)
             ActionBar {
-                PrimaryButton(stringResource(if (result.delivered) R.string.save_again else R.string.save), onSave)
-                SecondaryButton(stringResource(R.string.share), onShare, Modifier.fillMaxWidth(), icon = R.drawable.ic_share)
+                if (LocalDensity.current.fontScale > LARGE_TEXT) {
+                    PrimaryButton(saveText, onSave)
+                    SecondaryButton(stringResource(R.string.share), onShare, Modifier.fillMaxWidth(), icon = R.drawable.ic_share)
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        PrimaryButton(saveText, onSave, Modifier.weight(3f))
+                        SecondaryButton(
+                            stringResource(R.string.share),
+                            onShare,
+                            Modifier.weight(2f).heightIn(min = 52.dp),
+                            icon = R.drawable.ic_share,
+                        )
+                    }
+                }
             }
         },
     ) { padding ->

@@ -14,7 +14,6 @@
     <string name="settings">Settings</string>
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
-    <string name="close">Close</string>
     <string name="ok">OK</string>
     <string name="size_kb">%1$s KB</string>
     <string name="size_mb">%1$s MB</string>
@@ -27,7 +26,7 @@
     <string name="limit_custom">Custom size</string>
     <string name="limit_custom_label">Size in KB</string>
     <string name="limit_custom_error">Enter a number from %1$d to %2$d.</string>
-    <string name="limit_unit_note">1 KB = 1,000 bytes, so the file is accepted by every form.</string>
+    <string name="limit_unit_note">1 KB = 1,000 bytes: the limit is met even if the site counts 1,024.</string>
     <string name="action_reduce">Reduce</string>
     <string name="action_compress">Compress</string>
     <string name="action_create_pdf">Create the PDF</string>

@@ -3,7 +3,6 @@ package com.siyagh.dossizo.ui
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -23,6 +22,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
@@ -174,7 +174,7 @@ fun DossizoRoot(activity: AppCompatActivity, app: DossizoApp, vm: WorkViewModel,
             }
             composable(Routes.PRIVACY) {
                 PrivacyScreen(
-                    onOpenPolicy = { activity.attempt { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_URL))) } },
+                    onOpenPolicy = { activity.attempt { startActivity(Intent(Intent.ACTION_VIEW, BuildConfig.PRIVACY_URL.toUri())) } },
                     onBack = { nav.popBackStack(Routes.PRIVACY, inclusive = true) },
                 )
             }

@@ -78,6 +78,11 @@ android {
         localeFilters += listOf("en", "fr")
     }
 
+    bundle {
+        // La langue se choisit dans l'application : chaque téléphone doit recevoir les deux.
+        language { enableSplit = false }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
