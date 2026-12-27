@@ -35,6 +35,7 @@ Après toute mise à jour d'une bibliothèque, installez l'**APK release** (`:ap
 | `app/src/main/java/com/siyagh/dossizo/ads`, `billing` | Publicité, consentement, achat « Sans pub » |
 | `app/src/main/java/com/siyagh/dossizo/ui` | Écrans Compose et parcours |
 | `app/src/test`, `app/src/androidTest` | Tests unitaires et tests sur appareil |
+| `docs` | Site public et politique de confidentialité (GitHub Pages) |
 | `play-store` | Textes, images, confidentialité et réponses pour la Play Console |
 
 [DECISIONS.md](DECISIONS.md) explique les choix faits quand le cahier des charges laissait une marge. [AVANCEMENT.md](AVANCEMENT.md) résume l'état du projet et les contrôles effectués.
