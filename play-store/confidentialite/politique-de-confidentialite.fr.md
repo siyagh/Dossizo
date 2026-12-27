@@ -1,8 +1,8 @@
 # Politique de confidentialité de Dossizo
 
-Dernière mise à jour : [À COMPLÉTER : date de publication]
+Dernière mise à jour : 27/12/2026
 
-Dossizo est une application Android éditée par [À COMPLÉTER : nom ou raison sociale], [À COMPLÉTER : adresse postale]. Pour toute question sur cette politique ou sur vos données, écrivez à [À COMPLÉTER : adresse e-mail de contact].
+Dossizo est une application Android éditée par Abdelouahed SIYAGH, 44300 Nantes, France. Pour toute question sur cette politique ou sur vos données, écrivez à fullstackbrain@gmail.com.
 
 ## Vos fichiers
 

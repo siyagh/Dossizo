@@ -1,8 +1,8 @@
 # Dossizo privacy policy
 
-Last updated: [TO COMPLETE: publication date]
+Last updated: December 27, 2026
 
-Dossizo is an Android app published by [TO COMPLETE: name or company name], [TO COMPLETE: postal address]. For any question about this policy or your data, write to [TO COMPLETE: contact email address].
+Dossizo is an Android app published by Abdelouahed SIYAGH, 44300 Nantes, France. For any question about this policy or your data, write to fullstackbrain@gmail.com.
 
 ## Your files
 

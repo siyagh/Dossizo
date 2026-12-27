@@ -39,20 +39,7 @@ Cherchez « Dossizo » et les noms proches sur Google Play, dans la base de l'IN
 
 ## 5. Clé de signature
 
-Créez la clé d'envoi **hors du dossier du projet**, dans PowerShell :
-
-```powershell
-keytool -genkeypair -v -keystore "$HOME\cles\dossizo-upload.jks" -alias dossizo -keyalg RSA -keysize 4096 -validity 10000
-```
-
-`keytool` est fourni avec le JDK (dossier `bin`). Créez d'abord le dossier `cles`. Ajoutez ensuite un fichier `keystore.properties` à la racine du projet ; Git l'ignore déjà :
-
-```properties
-storeFile=C:/Users/VOTRE_NOM/cles/dossizo-upload.jks
-storePassword=…
-keyAlias=dossizo
-keyPassword=…
-```
+La clé d'envoi est créée : `cles/dossizo-upload.jks`, alias `dossizo`. Son mot de passe est dans `keystore.properties`. Git ignore ces deux fichiers : ils ne sont donc pas dans un dépôt distant ni dans un clone. Pour changer de PC, copiez-les avec le dossier du projet.
 
 Sauvegardez le fichier `.jks` à deux endroits distincts, par exemple un disque chiffré et un coffre-fort numérique. Gardez les mots de passe dans un gestionnaire de mots de passe. Lors du premier envoi, activez la signature d'application par Google Play : si la clé d'envoi est perdue, Google peut alors la remplacer.
 
