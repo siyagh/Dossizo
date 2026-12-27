@@ -25,7 +25,7 @@ Il reste les étapes de [A_FAIRE_MANUELLEMENT.md](A_FAIRE_MANUELLEMENT.md).
 | Lint (release) | 0 erreur, 5 avertissements |
 | APK release après R8 | Les quatre outils, de l'import à l'enregistrement, sur les deux versions |
 | 30 images × 3 limites | Aucun résultat au-dessus de la limite |
-| Photo de 12 Mpx | De 0,3 à 1 seconde selon la limite, sur émulateur |
+| Photo de 12 Mpx | De 0,3 à 1,5 seconde selon la limite, sur émulateur |
 | 80 PDF volontairement abîmés | Aucun plantage |
 | Publicité de test | Absente après la 1re opération, affichée après la 2e, absente après les 3e et 4e (délai de trois minutes) |
 | Manifeste final | Aucune autorisation de stockage, photos, caméra ou localisation |
