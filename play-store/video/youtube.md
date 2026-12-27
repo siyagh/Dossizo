@@ -1,5 +1,10 @@
 # Vidéos YouTube
 
+En ligne depuis le 27/12/2026, non répertoriées, chaîne « fullstack brain » :
+
+- Français : https://www.youtube.com/watch?v=MG3wr_HR-cA
+- Anglais (en-US et en-IN) : https://www.youtube.com/watch?v=qB5sBM1CnM4
+
 ## Réglages (les deux vidéos)
 
 - Visibilité : Non répertoriée ou Publique (Google Play refuse une vidéo privée)
@@ -47,4 +52,4 @@ Description:
 
     Your files never leave your phone.
 
-    Privacy policy: https://siyagh.github.io/Dossizo/privacy.html#en
+    Privacy policy: https://siyagh.github.io/Dossizo/privacy.html
